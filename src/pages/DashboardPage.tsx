@@ -1,7 +1,6 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { motion } from "motion/react";
 import {
-  ArrowLeft,
   ShieldCheck,
   Activity,
   Microscope,
@@ -9,129 +8,133 @@ import {
   AlertTriangle,
   CheckCircle2,
 } from "lucide-react";
-import AnimatedShaderBackground from "@/components/ui/animated-shader-background";
-import { GlassCard } from "@/components/ui/glass-card";
-import { Button } from "@/components/ui/button";
+import DermaScanShell from "@/components/ui/dermascan-shell";
 
 const SKIN_CLASSES = [
-  { name: "Actinic Keratosis (akiec)", risk: "Pre-cancerous", color: "text-orange-400" },
-  { name: "Basal Cell Carcinoma (bcc)", risk: "Malignant", color: "text-red-400" },
-  { name: "Benign Keratosis (bkl)", risk: "Benign", color: "text-green-400" },
-  { name: "Dermatofibroma (df)", risk: "Benign", color: "text-green-400" },
-  { name: "Melanoma (mel)", risk: "Malignant", color: "text-red-400" },
-  { name: "Melanocytic Nevi (nv)", risk: "Benign", color: "text-green-400" },
-  { name: "Vascular Lesion (vasc)", risk: "Benign", color: "text-green-400" },
+  { name: "Actinic Keratosis (akiec)", risk: "Pre-cancerous", color: "text-orange-500", bg: "bg-orange-50", border: "border-orange-100" },
+  { name: "Basal Cell Carcinoma (bcc)", risk: "Malignant", color: "text-red-600", bg: "bg-red-50", border: "border-red-100" },
+  { name: "Benign Keratosis (bkl)", risk: "Benign", color: "text-green-600", bg: "bg-green-50", border: "border-green-100" },
+  { name: "Dermatofibroma (df)", risk: "Benign", color: "text-green-600", bg: "bg-green-50", border: "border-green-100" },
+  { name: "Melanoma (mel)", risk: "Malignant", color: "text-red-600", bg: "bg-red-50", border: "border-red-100" },
+  { name: "Melanocytic Nevi (nv)", risk: "Benign", color: "text-green-600", bg: "bg-green-50", border: "border-green-100" },
+  { name: "Vascular Lesion (vasc)", risk: "Benign", color: "text-green-600", bg: "bg-green-50", border: "border-green-100" },
 ];
 
 const StatCard = ({
   icon: Icon,
   label,
   value,
-  color = "text-primary",
+  colorClass = "text-[#B07D62]",
+  bgClass = "bg-[#FFF5F0]",
 }: {
   icon: React.ElementType;
   label: string;
   value: string | number;
-  color?: string;
+  colorClass?: string;
+  bgClass?: string;
 }) => (
-  <GlassCard glow className="p-5 flex items-center gap-4">
-    <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-      <Icon className={`w-5 h-5 ${color}`} />
+  <div className="rounded-2xl bg-white shadow-md shadow-neutral-200/50 border border-neutral-100 p-5 flex flex-col justify-center items-start gap-4">
+    <div className={`w-11 h-11 rounded-xl ${bgClass} flex items-center justify-center shrink-0`}>
+      <Icon className={`w-5 h-5 ${colorClass}`} />
     </div>
     <div>
-      <p className="text-2xl font-bold text-foreground">{value}</p>
-      <p className="text-xs text-muted-foreground">{label}</p>
+      <p className="text-2xl font-bold text-neutral-900">{value}</p>
+      <p className="text-xs font-medium text-neutral-500 uppercase tracking-wider mt-1">{label}</p>
     </div>
-  </GlassCard>
+  </div>
 );
 
 const DashboardPage = () => {
-  const navigate = useNavigate();
-
   return (
-    <div className="relative min-h-screen overflow-hidden">
-      <AnimatedShaderBackground />
-
-      <div className="relative z-10 max-w-6xl mx-auto p-4 md:p-8 space-y-8">
+    <DermaScanShell>
+      <div className="max-w-5xl mx-auto pt-6 lg:pt-10 space-y-10">
+        
         {/* Header */}
-        <div className="flex items-center justify-between">
-          <Button variant="glass" size="sm" className="rounded-full" onClick={() => navigate("/")}>
-            <ArrowLeft className="w-4 h-4 mr-1" /> Home
-          </Button>
-          <Button variant="glow" size="sm" className="rounded-full" onClick={() => navigate("/scan")}>
-            <Microscope className="w-4 h-4 mr-1" /> New Scan
-          </Button>
-        </div>
-
-        <h1
-          className="text-3xl md:text-4xl font-bold text-foreground opacity-0"
-          style={{ animation: "fadeSlideIn 0.6s ease-out forwards" }}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
         >
-          Dashboard
-        </h1>
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF5F0] px-3 py-1 text-xs font-medium text-[#7A5240] mb-4">
+            <BarChart3 className="h-3.5 w-3.5" /> Dashboard
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900">
+            Model Capabilities
+          </h1>
+          <p className="mt-2 text-neutral-600">
+            Overview of the DermaScan AI model performance and detectable lesion types.
+          </p>
+        </motion.div>
 
         {/* Stats */}
-        <div
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 opacity-0"
-          style={{ animation: "fadeSlideIn 0.6s ease-out 0.2s forwards" }}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-4"
         >
-          <StatCard icon={BarChart3} label="Model" value="EfficientNetV2" />
-          <StatCard icon={AlertTriangle} label="Risk Classes" value="3" color="text-destructive" />
+          <StatCard icon={BarChart3} label="Model Architecture" value="EfficientNet" />
           <StatCard icon={CheckCircle2} label="Lesion Types" value="7" />
-          <StatCard icon={ShieldCheck} label="Accuracy" value="95%" />
-        </div>
+          <StatCard icon={AlertTriangle} label="Risk Classes" value="3" colorClass="text-red-500" bgClass="bg-red-50" />
+          <StatCard icon={ShieldCheck} label="Overall Accuracy" value="95%" />
+        </motion.div>
 
-        {/* Detectable classes */}
-        <GlassCard
-          strong
-          glow
-          className="p-6 opacity-0"
-          style={{ animation: "fadeSlideIn 0.6s ease-out 0.3s forwards" }}
-        >
-          <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-            <Activity className="w-5 h-5 text-primary" /> Detectable Skin Lesions
-          </h2>
-          <div className="space-y-3">
-            {SKIN_CLASSES.map((cls, i) => (
-              <GlassCard key={i} className="p-4 flex items-center justify-between">
-                <div className="space-y-1">
-                  <p className="font-medium text-foreground">{cls.name}</p>
-                </div>
-                <div className="text-right">
-                  <p className={`text-sm font-semibold ${cls.color}`}>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Detectable classes */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="rounded-3xl bg-white shadow-xl shadow-neutral-200/60 border border-neutral-100 p-6 sm:p-8"
+          >
+            <h2 className="text-xl font-bold text-neutral-900 mb-6 flex items-center gap-2">
+              <Activity className="w-5 h-5 text-[#B07D62]" /> Detectable Skin Lesions
+            </h2>
+            <div className="space-y-3">
+              {SKIN_CLASSES.map((cls, i) => (
+                <div key={i} className={`flex items-center justify-between rounded-2xl border px-4 py-3 bg-neutral-50 border-neutral-100`}>
+                  <p className="font-semibold text-sm text-neutral-800">{cls.name}</p>
+                  <span className={`text-xs font-bold px-2 py-1 rounded-full border ${cls.bg} ${cls.border} ${cls.color}`}>
                     {cls.risk}
-                  </p>
+                  </span>
                 </div>
-              </GlassCard>
-            ))}
-          </div>
-        </GlassCard>
+              ))}
+            </div>
+          </motion.div>
 
-        {/* About the model */}
-        <GlassCard
-          strong
-          className="p-6 opacity-0"
-          style={{ animation: "fadeSlideIn 0.6s ease-out 0.4s forwards" }}
-        >
-          <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-            <Microscope className="w-5 h-5 text-primary" /> About the Model
-          </h2>
-          <div className="space-y-3 text-sm text-muted-foreground">
-            <p>
-              DermaScan AI is powered by an <span className="text-foreground font-medium">EfficientNetV2-S</span> model
-              trained on the HAM10000 dataset — a large collection of dermatoscopic images of common pigmented skin lesions.
-            </p>
-            <p>
-              The model uses <span className="text-foreground font-medium">Grad-CAM</span> (Gradient-weighted Class Activation Mapping)
-              to generate heatmap visualizations that highlight the regions of the image most influential in the AI's prediction.
-            </p>
-            <p>
-              <span className="text-primary font-medium">Disclaimer:</span> This tool is for educational purposes only and should not replace professional medical advice. Always consult a dermatologist for proper diagnosis.
-            </p>
-          </div>
-        </GlassCard>
+          {/* About the model */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="rounded-3xl bg-white shadow-xl shadow-neutral-200/60 border border-neutral-100 p-6 sm:p-8 flex flex-col"
+          >
+            <h2 className="text-xl font-bold text-neutral-900 mb-6 flex items-center gap-2">
+              <Microscope className="w-5 h-5 text-[#B07D62]" /> About the Model
+            </h2>
+            <div className="space-y-6 text-sm text-neutral-600 flex-1">
+              <p className="leading-relaxed">
+                DermaScan AI is powered by an <strong className="text-neutral-900">EfficientNetV2-S</strong> model
+                trained on the HAM10000 dataset — a large collection of dermatoscopic images of common pigmented skin lesions.
+              </p>
+              
+              <div className="rounded-2xl bg-[#FFF5F0] border border-[#E8C5B5] p-5">
+                <p className="leading-relaxed text-[#7A5240]">
+                  <strong className="text-[#5A3A2A]">Grad-CAM Integration:</strong> The model uses Gradient-weighted Class Activation Mapping
+                  to generate heatmap visualizations. This highlights the specific regions of the image that were most influential in the AI's prediction, providing clinical interpretability.
+                </p>
+              </div>
+
+              <div className="rounded-2xl bg-neutral-50 border border-neutral-200 p-5 mt-auto">
+                <p className="text-xs leading-relaxed text-neutral-500">
+                  <strong className="text-neutral-700 uppercase tracking-wider">Disclaimer:</strong> This tool is for educational and demonstrational purposes only. It should not be used for self-diagnosis and cannot replace professional medical advice. Always consult a certified dermatologist for proper diagnosis and treatment.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </div>
-    </div>
+    </DermaScanShell>
   );
 };
 
