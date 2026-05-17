@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "motion/react";
 import { ShieldCheck, ArrowUpRight, LogIn, UserPlus, ScanLine, Activity, Microscope, HeartPulse } from "lucide-react";
-import darkLeaves from "@/assets/dark-leaves.jpg";
+import medicalBg from "@/assets/medical-bg.png";
 
 interface DermaScanLandingPageProps {
   onScanClick?: () => void;
@@ -40,7 +40,7 @@ function MiniBars() {
           animate={{ height: `${h}%` }}
           transition={{ duration: 0.8, delay: i * 0.1, ease: "easeOut" }}
           className="w-2 rounded-t"
-          style={{ background: "linear-gradient(to top, #556B2F, #8A9A5B)" }}
+          style={{ background: "linear-gradient(to top, #B07D62, #D4A892)" }}
         />
       ))}
     </div>
@@ -59,10 +59,10 @@ function ScanGrid() {
             transition={{ delay: i * 0.04, duration: 0.4 }}
             className={`rounded-md aspect-square ${
               i % 5 === 0
-                ? "bg-[#556B2F]/80"
+                ? "bg-[#B07D62]/80"
                 : i % 3 === 0
-                ? "bg-[#C9D4A0]"
-                : "bg-[#F4F6EC]"
+                ? "bg-[#E8C5B5]"
+                : "bg-[#FFF5F0]"
             }`}
           />
         ))}
@@ -73,7 +73,7 @@ function ScanGrid() {
         transition={{ delay: 0.5, duration: 0.6 }}
         className="absolute top-3 right-3 h-12 w-12 rounded-2xl bg-white shadow-lg flex items-center justify-center"
       >
-        <Microscope className="h-6 w-6 text-[#556B2F]" />
+        <Microscope className="h-6 w-6 text-[#B07D62]" />
       </motion.div>
     </div>
   );
@@ -86,7 +86,7 @@ export default function DermaScanLandingPage({
   onSignupClick,
 }: DermaScanLandingPageProps) {
   return (
-    <div className="font-jakarta min-h-screen w-full bg-gradient-to-b from-neutral-50 via-white to-[#F4F6EC] text-neutral-900">
+    <div className="font-jakarta min-h-screen w-full bg-gradient-to-b from-neutral-50 via-white to-[#FFF5F0] text-neutral-900">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
         .font-jakarta { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif; }
@@ -97,7 +97,7 @@ export default function DermaScanLandingPage({
         <div className="flex items-center gap-2">
           <div
             className="h-9 w-9 rounded-xl flex items-center justify-center shadow-md"
-            style={{ background: "linear-gradient(135deg, #6B8E23, #3F5025)" }}
+            style={{ background: "linear-gradient(135deg, #C4917B, #7A5240)" }}
           >
             <ShieldCheck className="h-5 w-5 text-white" />
           </div>
@@ -157,7 +157,7 @@ export default function DermaScanLandingPage({
             <button
               onClick={onScanClick}
               className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:opacity-90"
-              style={{ background: "#556B2F", boxShadow: "0 10px 25px -10px rgba(85,107,47,0.6)" }}
+              style={{ background: "#B07D62", boxShadow: "0 10px 25px -10px rgba(176,125,98,0.6)" }}
             >
               Scan Now
               <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -192,12 +192,12 @@ export default function DermaScanLandingPage({
             transition={{ duration: 0.6, delay: 0.2 }}
             className="row-span-2 rounded-3xl bg-white shadow-xl shadow-neutral-200/60 border border-neutral-100 p-5 flex flex-col"
           >
-            <div className="relative flex-1 rounded-2xl overflow-hidden min-h-[180px]" style={{ background: "linear-gradient(135deg, #F4F6EC, #E6EBD3)" }}>
+            <div className="relative flex-1 rounded-2xl overflow-hidden min-h-[180px]" style={{ background: "linear-gradient(135deg, #FFF5F0, #F9EDE7)" }}>
               <ScanGrid />
             </div>
 
             <div className="mt-4 space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#F4F6EC] px-3 py-1 text-xs font-medium text-[#3F5025]">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF5F0] px-3 py-1 text-xs font-medium text-[#7A5240]">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 Cancer Shield
               </div>
@@ -208,14 +208,14 @@ export default function DermaScanLandingPage({
               </h3>
               <button
                 onClick={onScanClick}
-                className="text-sm font-medium text-[#3F5025] hover:text-[#2A361A] inline-flex items-center gap-1"
+                className="text-sm font-medium text-[#7A5240] hover:text-[#5A3A2A] inline-flex items-center gap-1"
               >
                 Try a scan <ArrowUpRight className="h-3.5 w-3.5" />
               </button>
             </div>
           </motion.div>
 
-          {/* Dark card */}
+          {/* Dark card — medical bg image */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -223,14 +223,14 @@ export default function DermaScanLandingPage({
             className="relative rounded-3xl text-white shadow-xl p-5 flex flex-col justify-between overflow-hidden"
           >
             <img
-              src={darkLeaves}
-              alt="Dark abstract background"
+              src={medicalBg}
+              alt="Medical dermatology background"
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/40 to-black/70" />
             <div className="relative flex items-center justify-between">
-              <HeartPulse className="h-6 w-6 text-[#A8B97A]" />
+              <HeartPulse className="h-6 w-6 text-[#D4A892]" />
               <span className="text-xs text-neutral-300">7 classes</span>
             </div>
             <div className="relative">
@@ -256,7 +256,7 @@ export default function DermaScanLandingPage({
                 Detection Rate
               </div>
               <p className="mt-2 text-2xl font-bold">95.2%</p>
-              <p className="text-xs font-medium text-[#556B2F]">↑ EfficientNetV2</p>
+              <p className="text-xs font-medium text-[#B07D62]">↑ EfficientNetV2</p>
             </div>
             <MiniBars />
           </motion.div>

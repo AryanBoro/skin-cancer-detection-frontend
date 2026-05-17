@@ -82,7 +82,7 @@ const ScanPage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#F4F6EC] px-3 py-1 text-xs font-medium text-[#3F5025] mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF5F0] px-3 py-1 text-xs font-medium text-[#7A5240] mb-4">
               <ScanLine className="h-3.5 w-3.5" /> AI Skin Scanner
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tight">
@@ -105,8 +105,8 @@ const ScanPage = () => {
               <div
                 className={`relative rounded-2xl border-2 border-dashed transition-colors cursor-pointer flex flex-col items-center justify-center min-h-[220px] ${
                   dragOver
-                    ? "border-[#556B2F] bg-[#F4F6EC]"
-                    : "border-neutral-200 hover:border-[#556B2F]/50 bg-neutral-50"
+                    ? "border-[#B07D62] bg-[#FFF5F0]"
+                    : "border-neutral-200 hover:border-[#B07D62]/50 bg-neutral-50"
                 }`}
                 onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
                 onDragLeave={() => setDragOver(false)}
@@ -143,7 +143,7 @@ const ScanPage = () => {
                     <Upload className="w-8 h-8 text-neutral-400 mb-2" />
                     <p className="text-sm text-neutral-600">
                       Drag & drop or{" "}
-                      <span className="font-medium text-[#556B2F]">browse</span>
+                      <span className="font-medium text-[#B07D62]">browse</span>
                     </p>
                     <p className="text-xs text-neutral-400 mt-1">
                       Dermoscopic or clinical photo of skin lesion
@@ -171,9 +171,9 @@ const ScanPage = () => {
             >
               <div
                 className="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center animate-pulse"
-                style={{ background: "linear-gradient(135deg, #F4F6EC, #C9D4A0)" }}
+                style={{ background: "linear-gradient(135deg, #FFF5F0, #E8C5B5)" }}
               >
-                <Microscope className="w-8 h-8 text-[#3F5025]" />
+                <Microscope className="w-8 h-8 text-[#7A5240]" />
               </div>
               <div className="space-y-1">
                 <h2 className="text-xl font-bold text-neutral-900">Analyzing your lesion</h2>
@@ -183,10 +183,10 @@ const ScanPage = () => {
                 <div className="h-2 w-full rounded-full bg-neutral-100 overflow-hidden">
                   <div
                     className="h-full rounded-full transition-all"
-                    style={{ width: `${progress}%`, background: "#556B2F" }}
+                    style={{ width: `${progress}%`, background: "#B07D62" }}
                   />
                 </div>
-                <p className="text-sm font-mono text-[#556B2F]">{Math.round(progress)}%</p>
+                <p className="text-sm font-mono text-[#B07D62]">{Math.round(progress)}%</p>
               </div>
             </motion.div>
           )}
@@ -200,7 +200,7 @@ const ScanPage = () => {
               <div className="flex items-center gap-3">
                 <div
                   className="w-12 h-12 rounded-2xl flex items-center justify-center"
-                  style={{ background: "linear-gradient(135deg, #6B8E23, #3F5025)" }}
+                  style={{ background: "linear-gradient(135deg, #C4917B, #7A5240)" }}
                 >
                   <ShieldCheck className="w-6 h-6 text-white" />
                 </div>
@@ -254,7 +254,7 @@ const ScanPage = () => {
                               style={{
                                 width: `${cls.confidence}%`,
                                 background: cls.risk === "Malignant" ? "#EF4444" :
-                                  cls.risk === "Pre-cancerous" ? "#F97316" : "#556B2F"
+                                  cls.risk === "Pre-cancerous" ? "#F97316" : "#B07D62"
                               }}
                             />
                           </div>
@@ -289,7 +289,7 @@ const ScanPage = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="col-span-2 rounded-3xl bg-white shadow-xl shadow-neutral-200/60 border border-neutral-100 p-6 flex flex-col justify-between"
           >
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#F4F6EC] px-3 py-1 text-xs font-medium text-[#3F5025] w-fit">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF5F0] px-3 py-1 text-xs font-medium text-[#7A5240] w-fit">
               <ShieldCheck className="h-3.5 w-3.5" /> Cancer Shield
             </div>
             <div>
@@ -310,7 +310,7 @@ const ScanPage = () => {
             className="rounded-3xl bg-white shadow-xl shadow-neutral-200/60 border border-neutral-100 p-5 flex flex-col justify-between"
           >
             <div className="flex items-center gap-2 text-neutral-500 text-xs">
-              <Microscope className="h-4 w-4 text-[#556B2F]" /> Coverage
+              <Microscope className="h-4 w-4 text-[#B07D62]" /> Coverage
             </div>
             <div>
               <p className="text-2xl font-bold">7</p>
@@ -325,11 +325,11 @@ const ScanPage = () => {
             className="rounded-3xl bg-white shadow-xl shadow-neutral-200/60 border border-neutral-100 p-5 flex flex-col justify-between"
           >
             <div className="flex items-center gap-2 text-neutral-500 text-xs">
-              <Activity className="h-4 w-4 text-[#556B2F]" /> Accuracy
+              <Activity className="h-4 w-4 text-[#B07D62]" /> Accuracy
             </div>
             <div>
               <p className="text-2xl font-bold">95%</p>
-              <p className="text-xs font-medium text-[#556B2F]">↑ EfficientNetV2</p>
+              <p className="text-xs font-medium text-[#B07D62]">↑ EfficientNetV2</p>
             </div>
           </motion.div>
         </div>
@@ -341,7 +341,7 @@ const ScanPage = () => {
 const ResultRow: React.FC<{ label: string; value: string; accent?: boolean }> = ({ label, value, accent }) => (
   <div className="flex items-center justify-between rounded-2xl bg-neutral-50 border border-neutral-100 px-4 py-3">
     <span className="text-xs uppercase tracking-wider text-neutral-500">{label}</span>
-    <span className={`text-sm font-semibold ${accent ? "text-[#556B2F]" : "text-neutral-900"}`}>{value}</span>
+    <span className={`text-sm font-semibold ${accent ? "text-[#B07D62]" : "text-neutral-900"}`}>{value}</span>
   </div>
 );
 

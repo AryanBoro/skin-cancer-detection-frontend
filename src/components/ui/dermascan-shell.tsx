@@ -26,7 +26,7 @@ export const PrimaryButton: React.FC<React.ButtonHTMLAttributes<HTMLButtonElemen
 }) => (
   <button
     className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:opacity-90 disabled:opacity-50 ${className}`}
-    style={{ background: "#556B2F", boxShadow: "0 10px 25px -10px rgba(85,107,47,0.6)" }}
+    style={{ background: "#B07D62", boxShadow: "0 10px 25px -10px rgba(176,125,98,0.6)" }}
     {...props}
   >
     {children}
@@ -36,7 +36,7 @@ export const PrimaryButton: React.FC<React.ButtonHTMLAttributes<HTMLButtonElemen
 const DermaScanShell: React.FC<ShellProps> = ({ children }) => {
   const navigate = useNavigate();
   return (
-    <div className="font-jakarta min-h-screen w-full bg-gradient-to-b from-neutral-50 via-white to-[#F4F6EC] text-neutral-900">
+    <div className="font-jakarta min-h-screen w-full bg-gradient-to-b from-neutral-50 via-white to-[#FFF5F0] text-neutral-900">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
         .font-jakarta { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif; }
@@ -46,7 +46,7 @@ const DermaScanShell: React.FC<ShellProps> = ({ children }) => {
         <button onClick={() => navigate("/")} className="flex items-center gap-2">
           <div
             className="h-9 w-9 rounded-xl flex items-center justify-center shadow-md"
-            style={{ background: "linear-gradient(135deg, #6B8E23, #3F5025)" }}
+            style={{ background: "linear-gradient(135deg, #C4917B, #7A5240)" }}
           >
             <ShieldCheck className="h-5 w-5 text-white" />
           </div>

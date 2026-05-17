@@ -5,7 +5,7 @@ import { Mail, Lock, ArrowUpRight, ShieldCheck } from "lucide-react";
 import DermaScanShell, { PrimaryButton } from "@/components/ui/dermascan-shell";
 
 const fieldClass =
-  "w-full h-11 rounded-xl border border-neutral-200 bg-white px-10 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-[#556B2F]/30 focus:border-[#556B2F]";
+  "w-full h-11 rounded-xl border border-neutral-200 bg-white px-10 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none focus:ring-2 focus:ring-[#B07D62]/30 focus:border-[#B07D62]";
 
 interface AuthFormProps {
   mode: "login" | "signup";
@@ -31,7 +31,7 @@ const AuthForm: React.FC<AuthFormProps> = ({ mode }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#F4F6EC] px-3 py-1 text-xs font-medium text-[#3F5025] mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF5F0] px-3 py-1 text-xs font-medium text-[#7A5240] mb-4">
               <ShieldCheck className="h-3.5 w-3.5" />
               {isLogin ? "Welcome back" : "Create account"}
             </div>
@@ -94,14 +94,14 @@ const AuthForm: React.FC<AuthFormProps> = ({ mode }) => {
             {isLogin ? (
               <>
                 New to DermaScan?{" "}
-                <Link to="/signup" className="font-medium text-[#556B2F] hover:text-[#3F5025]">
+                <Link to="/signup" className="font-medium text-[#B07D62] hover:text-[#7A5240]">
                   Create an account
                 </Link>
               </>
             ) : (
               <>
                 Already have an account?{" "}
-                <Link to="/login" className="font-medium text-[#556B2F] hover:text-[#3F5025]">
+                <Link to="/login" className="font-medium text-[#B07D62] hover:text-[#7A5240]">
                   Sign in
                 </Link>
               </>

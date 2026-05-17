@@ -18,8 +18,8 @@ const INJECTED_STYLES = `
   .bg-grid-farmguard {
     background-size: 60px 60px;
     background-image: 
-      linear-gradient(to right, hsla(160, 80%, 45%, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, hsla(160, 80%, 45%, 0.04) 1px, transparent 1px);
+      linear-gradient(to right, hsla(15,40%,55%, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, hsla(15,40%,55%, 0.04) 1px, transparent 1px);
     mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
     -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
   }
@@ -27,7 +27,7 @@ const INJECTED_STYLES = `
   .text-3d-matte {
     color: hsl(180, 20%, 95%);
     text-shadow: 
-      0 10px 30px hsla(160, 80%, 45%, 0.15),
+      0 10px 30px hsla(15,40%,55%, 0.15),
       0 2px 4px hsla(180, 20%, 95%, 0.1);
   }
 
@@ -38,7 +38,7 @@ const INJECTED_STYLES = `
     background-clip: text;
     transform: translateZ(0);
     filter: 
-      drop-shadow(0px 10px 20px hsla(160, 80%, 45%, 0.12))
+      drop-shadow(0px 10px 20px hsla(15,40%,55%, 0.12))
       drop-shadow(0px 2px 4px hsla(180, 20%, 95%, 0.08));
   }
 
@@ -54,7 +54,7 @@ const INJECTED_STYLES = `
   }
 
   .premium-depth-card {
-    background: linear-gradient(145deg, #0D2818 0%, #0A101D 100%);
+    background: linear-gradient(145deg, #1D120A 0%, #0A101D 100%);
     box-shadow: 
       0 40px 100px -20px rgba(0,0,0,0.9),
       0 20px 40px -20px rgba(0,0,0,0.8),
@@ -119,11 +119,11 @@ const INJECTED_STYLES = `
   .btn-modern-light {
     background: linear-gradient(180deg, hsl(160, 80%, 50%) 0%, hsl(160, 80%, 40%) 100%);
     color: #0A101D;
-    box-shadow: 0 0 0 1px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.1), 0 12px 24px -4px rgba(0,0,0,0.3), 0 0 30px -5px hsla(160,80%,45%,0.3), inset 0 1px 1px rgba(255,255,255,0.4), inset 0 -3px 6px rgba(0,0,0,0.1);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.1), 0 12px 24px -4px rgba(0,0,0,0.3), 0 0 30px -5px hsla(15,40%,55%,0.3), inset 0 1px 1px rgba(255,255,255,0.4), inset 0 -3px 6px rgba(0,0,0,0.1);
   }
   .btn-modern-light:hover {
     transform: translateY(-3px);
-    box-shadow: 0 0 0 1px rgba(0,0,0,0.05), 0 6px 12px -2px rgba(0,0,0,0.15), 0 20px 32px -6px rgba(0,0,0,0.4), 0 0 45px -5px hsla(160,80%,45%,0.5), inset 0 1px 1px rgba(255,255,255,0.4), inset 0 -3px 6px rgba(0,0,0,0.1);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.05), 0 6px 12px -2px rgba(0,0,0,0.15), 0 20px 32px -6px rgba(0,0,0,0.4), 0 0 45px -5px hsla(15,40%,55%,0.5), inset 0 1px 1px rgba(255,255,255,0.4), inset 0 -3px 6px rgba(0,0,0,0.1);
   }
   .btn-modern-light:active {
     transform: translateY(1px);
@@ -341,10 +341,10 @@ export function CinematicHero({
             }}
           >
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ background: "hsl(160,80%,45%)" }} />
-              <span className="relative inline-flex rounded-full h-2 w-2" style={{ background: "hsl(160,80%,45%)" }} />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ background: "hsl(15,40%,55%)" }} />
+              <span className="relative inline-flex rounded-full h-2 w-2" style={{ background: "hsl(15,40%,55%)" }} />
             </span>
-            <span className="text-xs sm:text-sm font-semibold tracking-wide" style={{ color: "hsl(160,80%,45%)" }}>DERMASCAN AI</span>
+            <span className="text-xs sm:text-sm font-semibold tracking-wide" style={{ color: "hsl(15,40%,55%)" }}>DERMASCAN AI</span>
           </div>
 
           <h1 className="text-track text-silver-matte text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tighter leading-[0.9]">
@@ -398,7 +398,7 @@ export function CinematicHero({
                   <span className="text-[10px] text-white/60 font-semibold">9:41</span>
                   <div className="flex gap-1 items-center">
                     <div className="w-4 h-2 rounded-[1px] border border-white/40 relative">
-                      <div className="absolute inset-[1px] right-[2px] rounded-[0.5px]" style={{ background: "hsl(160,80%,45%)" }} />
+                      <div className="absolute inset-[1px] right-[2px] rounded-[0.5px]" style={{ background: "hsl(15,40%,55%)" }} />
                     </div>
                   </div>
                 </div>
@@ -408,8 +408,8 @@ export function CinematicHero({
                   {/* Header widget */}
                   <div className="phone-widget widget-depth rounded-2xl p-4">
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "hsla(160,80%,45%,0.15)" }}>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="hsl(160,80%,45%)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "hsla(15,40%,55%,0.15)" }}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="hsl(15,40%,55%)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                         </svg>
                       </div>
@@ -426,7 +426,7 @@ export function CinematicHero({
                     <div className="relative w-[72px] h-[72px] flex-shrink-0">
                       <svg width="72" height="72" viewBox="0 0 140 140">
                         <circle cx="70" cy="70" r="64" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="10" />
-                        <circle className="progress-ring" cx="70" cy="70" r="64" fill="none" stroke="hsl(160,80%,45%)" strokeWidth="10" />
+                        <circle className="progress-ring" cx="70" cy="70" r="64" fill="none" stroke="hsl(15,40%,55%)" strokeWidth="10" />
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center">
                         <span className="counter-val text-white text-lg font-black">0</span>
@@ -443,7 +443,7 @@ export function CinematicHero({
                   <div className="phone-widget widget-depth rounded-2xl p-4">
                     <div className="flex items-center justify-between mb-2">
                       <p className="text-zinc-500 text-[10px] uppercase tracking-wider font-semibold">Latest Scan</p>
-                      <span className="text-[9px] px-2 py-0.5 rounded-full font-bold" style={{ background: "hsla(160,80%,45%,0.15)", color: "hsl(160,80%,45%)" }}>BENIGN</span>
+                      <span className="text-[9px] px-2 py-0.5 rounded-full font-bold" style={{ background: "hsla(15,40%,55%,0.15)", color: "hsl(15,40%,55%)" }}>BENIGN</span>
                     </div>
                     <p className="text-white text-sm font-bold">Melanocytic Nevi</p>
                     <p className="text-zinc-500 text-[10px] mt-1">Benign lesion detected — 96.8% confidence</p>
@@ -477,7 +477,7 @@ export function CinematicHero({
                 <span key={t} className="text-[10px] px-3 py-1.5 rounded-full font-semibold" style={{
                   background: "rgba(255,255,255,0.05)",
                   border: "1px solid rgba(255,255,255,0.08)",
-                  color: "hsl(160,80%,45%)",
+                  color: "hsl(15,40%,55%)",
                 }}>
                   {t}
                 </span>
@@ -487,8 +487,8 @@ export function CinematicHero({
 
           {/* FLOATING BADGES — hidden on mobile */}
           <div className="floating-badge floating-ui-badge absolute top-4 right-4 sm:top-8 sm:right-8 md:top-12 md:right-16 z-30 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-5 sm:py-3 hidden sm:flex items-center gap-2 sm:gap-3">
-            <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center" style={{ background: "hsla(160,80%,45%,0.15)" }}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="hsl(160,80%,45%)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center" style={{ background: "hsla(15,40%,55%,0.15)" }}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="hsl(15,40%,55%)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
               </svg>
             </div>
@@ -499,8 +499,8 @@ export function CinematicHero({
           </div>
 
           <div className="floating-badge floating-ui-badge absolute bottom-4 left-4 sm:bottom-8 sm:left-8 md:bottom-12 md:left-16 z-30 rounded-xl sm:rounded-2xl px-3 py-2 sm:px-5 sm:py-3 hidden sm:flex items-center gap-2 sm:gap-3">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "hsla(160,80%,45%,0.15)" }}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="hsl(160,80%,45%)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "hsla(15,40%,55%,0.15)" }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="hsl(15,40%,55%)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               </svg>
             </div>
