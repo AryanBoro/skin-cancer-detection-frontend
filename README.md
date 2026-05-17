@@ -1,65 +1,59 @@
-# 🌱 FarmGuard AI — Frontend
+# 🩺 DermaScan AI — Frontend
 
-> Intelligent crop disease detection interface built with React, TypeScript, Tailwind CSS, and shadcn/ui.
+> Intelligent skin cancer detection interface built with React, TypeScript, Tailwind CSS, and shadcn/ui.
 
-![FarmGuard AI](https://img.shields.io/badge/FarmGuard-AI-green?style=for-the-badge)
+![DermaScan AI](https://img.shields.io/badge/DermaScan-AI-D2A486?style=for-the-badge)
 ![React](https://img.shields.io/badge/React-18-blue?style=for-the-badge&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=for-the-badge&logo=typescript)
 ![Tailwind](https://img.shields.io/badge/Tailwind-CSS-06B6D4?style=for-the-badge&logo=tailwindcss)
 
 ---
 
-<img width="1458" height="813" alt="Screenshot 2026-03-05 015325" src="https://github.com/user-attachments/assets/6f6915e2-9442-4b9c-9396-43a73db9b178" />
-
+<img width="1458" height="813" alt="DermaScan Landing Page" src="public/assets/landing.png" />
 
 ## Overview
 
-FarmGuard AI is a crop disease detection web app that lets farmers upload a leaf image and instantly receive AI-powered disease diagnosis, treatment recommendations, weather risk assessment, and crop history analytics.
+DermaScan AI is a medical-grade web application that allows users to upload a dermoscopic image and instantly receive an AI-powered skin cancer diagnosis. It utilizes a Deep Learning backend to classify 7 different lesion types and provides a **Grad-CAM heatmap** for clinical transparency.
 
-This repo is the **frontend only**. All AI inference and data is served by the backend at:
-```
-https://borreooo-farmguard-ai.hf.space
-```
+This repository contains the **frontend only**. All AI inference and data processing is served by the backend API.
 
 ---
 
 ## Screenshots
-![apple black rot](https://github.com/user-attachments/assets/996dc74c-0066-45e4-8f14-dc612e174824)
-![squash powdery mildew](https://github.com/user-attachments/assets/4f7079ba-16ab-4f4e-8a87-577dd961b483)
-![potato early blight](https://github.com/user-attachments/assets/f34138e2-b692-4a8b-9d2d-cd6f3c4ee3bc)
-![strawberry leaf scorch](https://github.com/user-attachments/assets/b38937be-ab3a-4844-88eb-08eece770d07)
-![healthy strawberry](https://github.com/user-attachments/assets/5e3a3c7a-96b6-4f3a-8609-083d41c2ef42)
-![tomatohealthy](https://github.com/user-attachments/assets/14337013-ce38-4810-bc6d-73c052521c90)
-![pepper bacterial spot](https://github.com/user-attachments/assets/4228a404-5a4c-44bc-ad17-46a273e7edb7)
+![Scanner Interface](public/assets/scanner.png)
+![Grad-CAM Heatmap](public/assets/heatmap.png)
+![All Predictions](public/assets/predictions.png)
 
 ## Features
 
-- 🔍 **Scan** — Upload a leaf image, select crop type, get instant disease diagnosis
-- 💊 **Remedies** — Immediate actions, prevention tips, and organic treatment options
-- 🌤️ **Weather Risk** — Real-time weather-based disease risk assessment
-- 📊 **Dashboard** — Scan history, disease trends, and analytics
-- 🌿 **History** — Full scan log with severity badges and crop filters
+- 🔍 **Instant Scan** — Upload a dermoscopic image and receive an AI diagnosis in seconds.
+- 🩺 **7 Lesion Types** — Detects Melanoma, Basal Cell Carcinoma, Actinic Keratosis, and more.
+- 🔥 **Explainable AI** — Generates a Grad-CAM heatmap overlay to highlight the exact regions the AI focused on.
+- 🛡️ **Risk Assessment** — Categorizes lesions instantly by risk level (Benign, Pre-cancerous, Malignant).
+- 📊 **Detailed Confidence** — View the precise probability scores for all 7 possible diagnoses.
 
 ---
 
 ## Tech Stack
 
 - **React 18** + **TypeScript**
-- **Tailwind CSS** — glassmorphism design system
-- **shadcn/ui** — component library
-- **Three.js** — animated WebGL shader background
-- **Recharts** — dashboard charts
-- **lucide-react** — icons
+- **Tailwind CSS** — Custom crème/skin-tone medical design system
+- **shadcn/ui** — Component library for sleek, accessible UI
+- **GSAP & Three.js** — Animated WebGL shader background and smooth transitions
+- **lucide-react** — Minimalist iconography
 
 ---
 
 ## Design System
 
-Dark glassmorphism aesthetic throughout:
-- Background: `zinc-950`
-- Cards: `bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl`
-- Animations: `fadeSlideIn` on all cards
-- Severity: green (healthy) → amber (moderate) → red (high) → purple (critical)
+A premium, medical aesthetic designed for trust and clarity:
+- **Backgrounds**: Soft crème (`hsl(30 20% 98%)`) and warm medical tones.
+- **Cards**: Clean white containers with subtle shadows and rounded borders.
+- **Accents**: Muted amber (`hsl(25 40% 65%)`) for primary actions.
+- **Severity Coding**:
+  - 🟢 **Benign** (Green)
+  - 🟠 **Pre-cancerous** (Amber)
+  - 🔴 **Malignant** (Red)
 
 ---
 
@@ -67,8 +61,8 @@ Dark glassmorphism aesthetic throughout:
 
 ### 1. Clone the repo
 ```bash
-git clone https://github.com/AryanBoro/farmguard-ai-frontend
-cd farmguard-ai-frontend
+git clone https://github.com/AryanBoro/skin-cancer-detection-frontend.git
+cd skin-cancer-detection-frontend
 ```
 
 ### 2. Install dependencies
@@ -77,9 +71,9 @@ npm install
 ```
 
 ### 3. Set environment variable
-Create a `.env` file:
-```
-VITE_API_URL=https://borreooo-farmguard-ai.hf.space
+Create a `.env` file in the root directory and link it to your backend API:
+```env
+VITE_API_URL=https://your-huggingface-space-url.hf.space
 ```
 
 ### 4. Run locally
@@ -87,33 +81,29 @@ VITE_API_URL=https://borreooo-farmguard-ai.hf.space
 npm run dev
 ```
 
-Open `http://localhost:5173`
+Open `http://localhost:5173` to view the application in your browser.
 
 ---
 
-## API
+## API Integration
 
-All data is fetched from the live backend. Zero mock data.
+The frontend expects a FastAPI backend that accepts a `multipart/form-data` image upload and returns a prediction JSON containing the predicted class, confidence, and a Base64-encoded Grad-CAM image.
 
 | Function | Method | Endpoint |
 |---|---|---|
-| getCrops() | GET | `/crops` |
-| predict() | POST | `/predict` |
-| getHistory() | GET | `/history` |
-| getStats() | GET | `/history/stats` |
-| getTrends() | GET | `/history/trends` |
+| `predict()` | POST | `/predict` |
 
 ---
 
 ## Deployment
 
-Deployed on **Vercel**. Every push to `main` triggers an automatic redeploy.
-
-[![Deploy with Vercel](https://vercel.com/button)](https://farmguard-ai-frontend.vercel.app/)
+Deployed effortlessly on **Vercel**. Ensure you add the `VITE_API_URL` environment variable in your Vercel project settings before deploying.
 
 ---
 
 ## Related
 
-- 🔧 **Backend repo:** [farmguard-ai](https://github.com/AryanBoro/farmguard-ai) — FastAPI + PyTorch EfficientNet-B4
-- 🤗 **Live API:** [HuggingFace Space](https://huggingface.co/spaces/borreooo/farmguard-ai)
+- 🔧 **Backend Repo:** [skin-cancer-detection](https://github.com/AryanBoro/skin-cancer-detection) — FastAPI + TensorFlow EfficientNetV2S
+- 🤗 **Hugging Face Hub:** [Model Architecture](https://huggingface.co/Miguel764/efficientnetv2s-skin-cancer-classifier)
+
+> **Disclaimer:** This tool is intended for educational and research purposes only. It is not a substitute for professional medical diagnosis.
